@@ -29,7 +29,13 @@ Per host:
 1. Ingress(es) for the host in the env's cluster: ns/name, class, paths, backend Service:port, all
    `nginx.ingress.kubernetes.io/*` annotations. Classify each annotation with the annotation map: mapped (show the
    envoyRoute value), not needed, or **manual** (blocker).
-2. Backend Service exists and has ready endpoints (EndpointSlices).
+2. Backend Service exists and has ready endpoints (EndpointSlices). Report its kind:
+   - with selector: fine;
+   - no selector: list its EndpointSlices (label `kubernetes.io/service-name`), check `addressType: IPv4`, endpoints
+     ready, and that each slice port **name** equals the Service port name (Envoy matches by name; nginx does not
+     care). Note the target IPs: outside the cluster they must accept traffic from the Envoy pods' subnet;
+   - `type: ExternalName`: **BLOCKED** (not supported as an HTTPRoute backend without Envoy's `Backend` resource);
+   - Service missing: **BLOCKED**.
 3. Chart: ArgoCD app for the namespace/Service → repo, path, values file; does `templates/envoy-route.yaml` exist.
 4. DNS: `dig NS` on the zone → provider; `dig +short <host>` (Cloudflare IPs = proxied); record target; any wildcard
    or other names on the same target (Route53: `list-resource-record-sets`; Cloudflare: say it must be checked in the dashboard).
