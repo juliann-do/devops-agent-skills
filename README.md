@@ -28,6 +28,7 @@ Each agent runs in its own context on the model below, so noisy or mechanical wo
 | `infra-security` | opus | no | Security review: secrets, RBAC, IAM, exposure |
 | `eks-upgrade-checker` | sonnet | no | Go/no-go readiness for an EKS version upgrade |
 | `cluster-inspector` | haiku | no | Quick status: node groups, drift, pods, add-ons |
+| `envoy-migration-validator` | sonnet | no | nginx → Envoy Gateway per host: `pre` (assess), `parallel` (side-by-side before DNS), `post` (after cutover) |
 | `committer` | haiku | git only | Branch, commit, push, open PR |
 
 ## Skills
