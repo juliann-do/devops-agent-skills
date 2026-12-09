@@ -8,6 +8,16 @@ semantic versioning, and each skill also carries its own `metadata.version`.
 
 ### Added
 
+- **`/nginx-to-envoy`** (v1.0.0) — moves one service from ingress-nginx to Envoy
+  Gateway: assess the Ingress and its annotations, one PR adding `envoyRoute`
+  next to the Ingress, side-by-side validation (`scripts/compare.sh`), a DNS
+  cutover plan for Cloudflare (`scripts/cf-cutover.sh`: dry run by default,
+  JSONL backup, rollback) or Route53, then Ingress retirement. Every write is
+  confirmed; prod DNS is handed over as commands. Cluster, repo and DNS details
+  go in `references/environments.md` (a template here). `cf-cutover.sh` finds
+  apex zones and changes only the CNAME at a name (MX/TXT untouched); the
+  skill checks nginx logs for WebSocket (`101`) and gives those paths their own
+  unbuffered route.
 - **Agents `cluster-inspector` (haiku), `committer` (haiku), `eks-upgrade-checker` (sonnet)**:
   cheap read-only status checks, mechanical git/PR work, and EKS upgrade readiness.
 - **`/friday-logwork`** (v1.0.0) — personal Jira timesheet assistant. Creates

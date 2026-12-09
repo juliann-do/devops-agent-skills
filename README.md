@@ -35,7 +35,7 @@ Each agent runs in its own context on the model below, so noisy or mechanical wo
 
 **Read-only advisors** (inspect and write plans, never apply): `audit`, `cost`, `db-review`, `docker-review`, `dr-review`, `incident`, `infra-review`, `k8s-review`, `observability`, `pipeline-review`, `release-readiness`, `runbook`, `security-review`, `terraform-review`.
 
-**Write skills** (confirm before every write): `daily-task` (execute a deploy-request ticket via a k8s-manifest PR), `friday-logwork` (Jira/Tempo worklogs), `confluence-docs` (Confluence pages), `migrate-to-eks`, `migrate-wordpress-to-ec2`.
+**Write skills** (confirm before every write): `daily-task` (execute a deploy-request ticket via a k8s-manifest PR), `friday-logwork` (Jira/Tempo worklogs), `confluence-docs` (Confluence pages), `migrate-to-eks`, `migrate-wordpress-to-ec2`, `nginx-to-envoy` (move a service from ingress-nginx to Envoy Gateway: routes PR, side-by-side compare, DNS cutover with rollback; uses the `envoy-migration-validator` agent).
 These were written for one team's setup; adapt the placeholders and names before use.
 
 ## Install
